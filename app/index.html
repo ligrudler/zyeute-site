@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zyeute, le patrimoine en marchant</title>
+<meta name="description" content="Approche-toi d'un lieu, gagne sa carte et lis son histoire. Gratuit, sans pub.">
+<meta name="theme-color" content="#FF7A4F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Zyeute">
+<meta property="og:title" content="Zyeute, le patrimoine en marchant">
+<meta property="og:description" content="Approche-toi d'un lieu, gagne sa carte et lis son histoire. Gratuit, sans pub.">
+<meta property="og:url" content="https://ligrudler.github.io/zyeute-site/app/">
+<meta property="og:image" content="https://ligrudler.github.io/zyeute-site/app/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icone.png">
+<style>
+  @font-face { font-family: Titre; src: url(titre.ttf); font-display: swap; }
+  @font-face { font-family: Texte; src: url(texte.ttf); font-display: swap; }
+  :root { --encre: #24124D; --papier: #FFF8EA; --orange: #FF7A4F; --or: #FFC93C; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--orange); color: var(--encre); font: 18px/1.5 Texte, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 22px 40px; }
+  .marque { font: 26px/1 Titre, system-ui, sans-serif; letter-spacing: -.02em; }
+  h1 { font: 400 clamp(42px, 12.4vw, 76px)/1 Titre, system-ui, sans-serif; letter-spacing: -.03em; margin: 30px 0 14px; text-wrap: balance; }
+  .intro { font-size: 19px; max-width: 30em; }
+  h2 { font: 400 24px/1.15 Titre, system-ui, sans-serif; letter-spacing: -.01em; }
+  .choix { display: grid; gap: 16px; margin-top: 26px; }
+  .carte { background: var(--papier); border: 3px solid var(--encre); border-radius: 24px; padding: 20px; box-shadow: 0 6px 0 var(--encre); }
+  .bouton { display: flex; align-items: center; justify-content: center; min-height: 60px; margin: 14px 0 0; padding: 8px 18px; background: var(--or); color: var(--encre); font: 21px/1.1 Titre, system-ui, sans-serif; text-align: center; text-decoration: none; border: 3px solid var(--encre); border-radius: 20px; box-shadow: 0 5px 0 var(--encre); }
+  .bouton:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--encre); }
+  a:focus-visible { outline: 3px solid var(--encre); outline-offset: 4px; }
+  ol { margin: 18px 0 0; padding-left: 22px; font-size: 17px; }
+  li + li { margin-top: 6px; }
+  li::marker { font-family: Titre, sans-serif; }
+  .vue { position: relative; margin: 150px auto 0; width: 100%; max-width: 340px; }
+  .vue .tete { position: absolute; width: 62%; left: 19%; top: -122px; }
+  .ecran { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border: 4px solid var(--encre); border-radius: 30px; box-shadow: 0 8px 0 var(--encre); }
+  .ecran img { position: absolute; width: 100%; bottom: -4.5%; left: 0; display: block; }
+  footer { margin-top: 44px; font-size: 16px; }
+  a { color: inherit; font-weight: 600; text-underline-offset: 3px; }
+  .android #iphone, .ios #android, [hidden] { display: none !important; }
+  @media (min-width: 860px) {
+    main { padding-top: 44px; }
+    .deux { display: grid; grid-template-columns: 1fr 360px; gap: 64px; align-items: start; }
+    .vue { margin-top: 130px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="marque">Zyeute</p>
+  <div class="deux">
+    <div>
+      <h1>Réveille le patrimoine en marchant</h1>
+      <p class="intro">Approche-toi d'un château, d'une fontaine ou d'une fresque, gagne sa carte et lis son histoire.</p>
+      <div class="choix">
+        <section class="carte" id="android">
+          <h2>Sur Android</h2>
+          <a class="bouton" href="https://obwlqqsqxwtibbdglfnx.supabase.co/storage/v1/object/public/appli/Zyeute.apk">Télécharger Zyeute</a>
+          <ol>
+            <li>Ouvre le fichier téléchargé.</li>
+            <li>Autorise l'installation. Android le demande parce que Zyeute n'est pas encore sur le Play Store.</li>
+            <li>Touche « Installer ».</li>
+          </ol>
+        </section>
+        <!-- Quand Apple aura validé : mettre le lien TestFlight dans LIEN_IPHONE, tout en bas. -->
+        <section class="carte" id="iphone">
+          <h2 id="iphone-titre">Bientôt sur iPhone</h2>
+          <p id="iphone-texte" style="margin-top:8px">Apple vérifie l'appli. En attendant, installe TestFlight, l'appli d'Apple pour essayer Zyeute. Le lien arrivera sur cette page.</p>
+          <a class="bouton" id="iphone-1" href="https://apps.apple.com/app/testflight/id899247664">Installer TestFlight</a>
+          <a class="bouton" id="iphone-2" hidden>Installer Zyeute</a>
+        </section>
+      </div>
+    </div>
+    <div class="vue">
+      <img class="tete" src="mascotte.png" alt="">
+      <div class="ecran"><img src="carte.jpg" alt="La carte de Zyeute à Nancy, avec les lieux à réveiller autour de toi."></div>
+    </div>
+  </div>
+  <footer>Gratuit et sans pub : Zyeute est un projet personnel. <a href="../">Tes données et nous écrire</a></footer>
+</main>
+<script>
+  const LIEN_IPHONE = '';
+  const ua = navigator.userAgent;
+  if (/android/i.test(ua)) document.documentElement.classList.add('android');
+  else if (/iphone|ipad|ipod/i.test(ua)) document.documentElement.classList.add('ios');
+  if (LIEN_IPHONE) {
+    const $ = (id) => document.getElementById(id);
+    $('iphone-titre').textContent = 'Sur iPhone';
+    $('iphone-texte').textContent = 'Deux étapes : TestFlight, l’appli d’Apple pour les essais, puis Zyeute.';
+    $('iphone-1').textContent = '1. Installer TestFlight';
+    $('iphone-2').textContent = '2. Installer Zyeute';
+    $('iphone-2').href = LIEN_IPHONE;
+    $('iphone-2').hidden = false;
+  }
+</script>
+</body>
+</html>
