@@ -43,6 +43,10 @@
   <p>Si tu actives les notifications près des lieux, le téléphone surveille ta position même quand l'appli est fermée. Il garde ta dernière position, sans nous l'envoyer. Pour trouver les lieux proches, il télécharge les zones autour de toi : elles disent où tu es à une dizaine de kilomètres près. Tu peux l'arrêter dans les réglages.</p>
   <p>Avec un compte, chaque lieu découvert est enregistré avec l'heure : il indique donc que tu étais juste à côté. C'est pour ça que l'App Store affichera « Position exacte ». Les coordonnées de ton téléphone, elles, ne partent que si tu les joins à une contribution.</p>
 
+  <h2>Les mises à jour de l'appli</h2>
+  <p>À chaque ouverture, l'appli demande à notre serveur s'il existe une correction. Elle envoie sa version, les corrections déjà reçues, le type de téléphone (iPhone ou Android) et un numéro tiré au hasard, propre à cette installation. Si l'appli vient de planter, le message d'erreur peut partir avec la demande. On ne se sert ni de ce numéro ni de ce message, et on ne les garde pas.</p>
+  <p>Au lancement, et parfois quand tu y reviens, elle regarde aussi si une nouvelle version est sortie. Cette demande dit seulement si tu as la version iPhone, Android ou Play Store.</p>
+
   <h2>Ce qu'on garde si tu crées un compte</h2>
   <ul>
     <li>Ton adresse e-mail. Si tu choisis un mot de passe, il est gardé sous une forme que personne ne peut lire.</li>
@@ -70,33 +74,44 @@
   <p>Supabase garde ces informations avec ton compte. Elles servent seulement à te reconnaître : Zyeute n'affiche ni ton nom ni ta photo, et aucun autre joueur ne les voit.</p>
 
   <h2>Tes contributions</h2>
-  <p>Quand tu proposes une photo, une anecdote ou un lieu, on garde ce que tu envoies et un code qui relie tes envois entre eux. Le lieu de prise de vue caché dans les photos est retiré avant l'envoi. Tout est relu avant d'être publié.</p>
+  <p>Quand tu proposes une photo, une anecdote ou un lieu, on garde ce que tu envoies et un code propre à ce téléphone, qui relie tes envois entre eux. Ce code n'est pas relié à ton compte. Le lieu de prise de vue caché dans les photos est retiré avant l'envoi. Tout est relu avant d'être publié.</p>
   <p>Une fois publiés, tes photos, tes anecdotes et tes lieux sont visibles par tout le monde, avec le pseudo que tu as indiqué, si tu en as mis un.</p>
   <p>Les photos sont publiées sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> : chacun peut les réutiliser, à condition de citer leur auteur et de garder la même licence. Si tu en supprimes une, elle quitte Zyeute, mais pas les copies déjà faites ailleurs.</p>
 
+  <p>Tu peux bloquer l'auteur d'une photo, d'une anecdote ou d'un lieu proposé : ce qu'il partage ne s'affiche plus chez toi. On garde alors ce choix, avec la date et le pseudo affiché à ce moment-là. Il est relié au code des contributions de ce téléphone, jamais à ton compte. Si tu n'as pas encore de code, il est créé à ce moment-là. L'auteur n'est pas prévenu.</p>
+  <p>Le contenu bloqué est aussi signalé à l'équipe, comme si tu avais appuyé sur « Signaler ».</p>
+  <p>Tant que tu bloques quelqu'un, l'appli envoie ce code quand elle demande les contributions d'un lieu, leurs photos et la liste des lieux proposés. Le serveur sait ainsi quoi te cacher. On ne s'en sert pour rien d'autre.</p>
+
   <h2>Pourquoi on a le droit de le faire</h2>
   <ul>
-    <li>Le compte, la sauvegarde et le classement : pour te fournir le service que tu demandes.</li>
+    <li>Le compte, la sauvegarde, le classement et les personnes que tu bloques : pour te fournir le service que tu demandes.</li>
     <li>La position, l'appareil photo et les contributions : parce que tu donnes ton accord.</li>
-    <li>La relecture et la protection contre les abus : dans l'intérêt de tout le monde.</li>
+    <li>La relecture, la protection contre les abus et la vérification des mises à jour : dans l'intérêt de tout le monde.</li>
   </ul>
 
   <h2>Qui d'autre intervient</h2>
   <ul>
-    <li><a href="https://supabase.com/privacy">Supabase</a> héberge les comptes, les contributions et les fiches des lieux, sur des serveurs à Paris. C'est une entreprise de Singapour.</li>
+    <li><a href="https://supabase.com/privacy">Supabase</a> héberge les comptes, les contributions et les fiches des lieux, sur des serveurs à Paris. C'est une entreprise de Singapour. Elle s'appuie sur les clauses types de l'Union européenne quand des données sortent d'Europe.</li>
     <li><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/fr">Wikimedia</a> fournit les photos et les extraits de Wikipédia.</li>
     <li><a href="https://openfreemap.org/">OpenFreeMap</a> fournit le fond de carte.</li>
     <li><a href="https://policies.google.com/privacy?hl=fr">Google</a> et <a href="https://www.apple.com/fr/legal/privacy/">Apple</a>, seulement si tu entres avec l'un d'eux. Il sait alors que tu utilises Zyeute.</li>
   </ul>
-  <p>Comme pour tout site web, ces services reçoivent l'adresse IP de ton téléphone quand l'appli leur demande quelque chose.</p>
+  <p>Comme pour tout site web, ces services reçoivent l'adresse IP de ton téléphone quand l'appli leur demande quelque chose. Supabase la garde quelques jours au plus dans ses journaux techniques, avec la ville approximative qu'elle indique. Ces journaux servent à réparer une panne ou à repérer un abus.</p>
+
+  <h2>Comment tes données sont protégées</h2>
+  <p>Tous les échanges entre l'appli et les services cités juste au-dessus sont chiffrés.</p>
+  <p>Une contribution en attente n'est visible que par toi et par l'équipe qui la relit. Une photo ne devient accessible aux autres qu'une fois publiée.</p>
+  <p>Les autres joueurs n'ont aucun accès direct aux comptes : ils voient seulement ce qui est décrit plus haut. Les personnes qui gèrent Zyeute peuvent ouvrir la base de données, pour relire, réparer ou répondre à une demande.</p>
 
   <h2>Combien de temps</h2>
   <p>Les données du compte sont gardées tant que le compte existe. Les contributions le sont jusqu'à ce que tu les supprimes, ou que tu supprimes ton compte depuis le même téléphone.</p>
+  <p>Une personne bloquée le reste jusqu'à ce que tu la débloques, dans <strong>Réglages, Mes contributions</strong>. Le signalement envoyé à l'équipe, lui, est gardé jusqu'à ce que tu supprimes toutes tes contributions, ou ton compte depuis le même téléphone.</p>
+  <p>Quand tu supprimes une contribution, elle quitte Zyeute tout de suite. Il reste une trace technique, sans le texte ni le lieu : son numéro, le code de tes envois, le nom du fichier photo, la date d'envoi et la date de suppression. Elle sert à finir d'effacer la photo, à compter les envois du jour et à empêcher un ancien envoi de revenir. Elle s'efface au premier nettoyage fait après 30 jours. Si tu supprimes tout d'un coup, elle part aussitôt.</p>
 
   <h2 id="supprimer">Supprimer ton compte</h2>
   <p>Dans l'appli : <strong>Réglages, Mon profil, Supprimer mon compte</strong>. L'adresse e-mail, le pseudo, les lieux découverts, les amis, les joueurs bloqués, les demandes refusées, tes signalements et les résultats sont effacés tout de suite, comme ce que Google ou Apple nous a transmis.</p>
   <p>Avec Apple, l'appli te demande une dernière confirmation pour couper aussi le lien de son côté. Avec Google, Zyeute peut rester dans la liste de tes connexions : tu l'enlèves depuis ton compte Google.</p>
-  <p>Les photos, anecdotes et lieux envoyés depuis ce téléphone sont supprimés en même temps. Tu peux aussi les effacer sans toucher à ton compte, un par un ou tous à la fois, dans <strong>Réglages, Mes contributions</strong>. Ceux envoyés depuis un autre téléphone ne sont pas reliés à ton compte : supprime-les depuis cet autre téléphone, ou écris-nous avec le code affiché dans <strong>Mes contributions</strong>.</p>
+  <p>Les photos, anecdotes et lieux envoyés depuis ce téléphone sont supprimés en même temps, avec leur code, la liste des auteurs que tu as bloqués et les signalements. Tu peux aussi les effacer sans toucher à ton compte, un par un ou tous à la fois, dans <strong>Réglages, Mes contributions</strong>. Ceux envoyés depuis un autre téléphone ne sont pas reliés à ton compte : supprime-les depuis cet autre téléphone, ou écris-nous avec le code affiché dans <strong>Mes contributions</strong>.</p>
   <p><strong>Tu n'as plus l'appli ?</strong> Écris à <a href="mailto:contact.zyeute@gmail.com?subject=Supprimer%20mon%20compte">contact.zyeute@gmail.com</a> depuis l'adresse de ton compte Zyeute, avec « Supprimer mon compte » en objet. Pas besoin de réinstaller. On efface ton compte et tout ce qui va avec en un mois au plus, et on te répond quand c'est fait.</p>
 
   <h2>Tes droits</h2>
