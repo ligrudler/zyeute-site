@@ -58,26 +58,36 @@
   </section>
   <section class="carte">
     <h2>Pas encore l'appli&nbsp;?</h2>
-    <p>Installe-la, puis reviens sur ce lien pour vous retrouver.</p>
-    <a class="lien" href="../app/">Installer Zyeute</a>
+    <p id="comment">Installe-la, puis reviens sur ce lien pour vous retrouver.</p>
+    <a class="lien" id="installer" href="../app/">Installer Zyeute</a>
   </section>
 </main>
 <script>
+  const $ = (id) => document.getElementById(id);
+  const ua = navigator.userAgent;
+  const android = /android/i.test(ua);
+  const ios = /iphone|ipad|ipod/i.test(ua);
+  // Le jour de la sortie sur le Play Store : mettre l'adresse de la fiche dans LIEN_PLAY.
+  const LIEN_PLAY = '';
+  // « ?p » : invitation envoyée par la version du Play Store, qui n'a pas le droit de mener au fichier de la page d'installation.
+  const play = new URLSearchParams(location.search).has('p') && !ios; // certaines messageries ajoutent leurs propres marqueurs
+  if (play && LIEN_PLAY) $('installer').href = LIEN_PLAY;
+  else if (play) {
+    $('comment').textContent = 'Zyeute arrive bientôt sur le Play Store.';
+    $('installer').hidden = true;
+  }
   // Le code est après le # : le navigateur ne l'envoie pas au site. Il n'est jamais écrit comme du HTML.
   function lire() {
     const code = location.hash.slice(1).toUpperCase().replace(/-/g, '');
-    if (!/^[2-9A-HJKMNP-Z]{8}$/.test(code)) { location.replace('../app/'); return; }
-    const $ = (id) => document.getElementById(id);
+    if (!/^[2-9A-HJKMNP-Z]{8}$/.test(code)) { if (!play) location.replace('../app/'); return; }
     const montre = code.slice(0, 4) + '-' + code.slice(4);
-    const ua = navigator.userAgent;
-    const android = /android/i.test(ua);
     // Android sait revenir vers l'installation quand l'appli manque ; ailleurs, le lien simple.
-    const secours = encodeURIComponent(new URL('../app/', location.href).href);
+    const secours = encodeURIComponent(play ? LIEN_PLAY || location.href : new URL('../app/', location.href).href);
     $('bouton').href = android
       ? 'intent://friends?code=' + code + '#Intent;scheme=zyeute;S.browser_fallback_url=' + secours + ';end'
       : 'zyeute://friends?code=' + code;
     $('code').textContent = montre;
-    $('ordinateur').hidden = android || /iphone|ipad|ipod/i.test(ua);
+    $('ordinateur').hidden = android || ios;
     $('copier').onclick = async () => {
       try { await navigator.clipboard.writeText(montre); $('copier').textContent = 'Copié !'; }
       catch { getSelection().selectAllChildren($('code')); }
