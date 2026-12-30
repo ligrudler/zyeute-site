@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zyeute, le patrimoine en marchant</title>
-<meta name="description" content="Approche-toi d'un lieu, gagne sa carte et lis son histoire. Gratuit, sans pub.">
+<meta name="description" content="Approche-toi d'un lieu, gagne sa carte et lis son histoire. Sur iPhone et Android, gratuit et sans pub.">
 <meta name="theme-color" content="#FF7A4F">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Zyeute">
 <meta property="og:title" content="Zyeute, le patrimoine en marchant">
-<meta property="og:description" content="Approche-toi d'un lieu, gagne sa carte et lis son histoire. Gratuit, sans pub.">
+<meta property="og:description" content="Approche-toi d'un lieu, gagne sa carte et lis son histoire. Sur iPhone et Android, gratuit et sans pub.">
 <meta property="og:url" content="https://ligrudler.github.io/zyeute-site/app/">
 <meta property="og:image" content="https://ligrudler.github.io/zyeute-site/app/partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -70,10 +70,15 @@
         </section>
         <!-- Quand Apple aura validé : mettre le lien TestFlight dans LIEN_IPHONE, tout en bas. -->
         <section class="carte" id="iphone">
-          <h2 id="iphone-titre">Bientôt sur iPhone</h2>
-          <p id="iphone-texte" style="margin-top:8px">Apple vérifie l'appli. En attendant, installe TestFlight, l'appli d'Apple pour essayer Zyeute. Le lien arrivera sur cette page.</p>
+          <h2 id="iphone-titre">Sur iPhone, en avant-première</h2>
+          <p id="iphone-texte" style="margin-top:8px">Zyeute s'installe avec TestFlight, l'appli gratuite d'Apple pour les essais. Pour l'instant, c'est sur invitation.</p>
           <a class="bouton" id="iphone-1" href="https://apps.apple.com/app/testflight/id899247664">Installer TestFlight</a>
           <a class="bouton" id="iphone-2" hidden>Installer Zyeute</a>
+          <ol id="iphone-invitation">
+            <li>Installe TestFlight avec le bouton.</li>
+            <li>Donne ton adresse e-mail à la personne qui t'a envoyé ce lien.</li>
+            <li>Accepte les invitations d'Apple reçues par <span style="white-space:nowrap">e-mail</span>, puis installe Zyeute dans TestFlight.</li>
+          </ol>
         </section>
       </div>
     </div>
@@ -97,6 +102,7 @@
     $('iphone-2').textContent = '2. Installer Zyeute';
     $('iphone-2').href = LIEN_IPHONE;
     $('iphone-2').hidden = false;
+    $('iphone-invitation').hidden = true;
   }
 </script>
 </body>

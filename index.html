@@ -29,7 +29,7 @@
   <div class="bref">
     <ul>
       <li><strong>Sans compte :</strong> tes cartes restent sur ton téléphone.</li>
-      <li><strong>Avec un compte :</strong> on garde ton adresse e-mail, ton pseudo et les lieux que tu découvres, avec la date.</li>
+      <li><strong>Avec un compte :</strong> on garde ton adresse e-mail, ton pseudo et les lieux que tu découvres, avec la date. Si tu entres avec Google, aussi ton nom et l'adresse de ta photo.</li>
       <li><strong>Ta position exacte</strong> n'est pas envoyée, sauf si tu choisis de la joindre à une contribution.</li>
     </ul>
   </div>
@@ -40,19 +40,39 @@
   <h2>Ta position</h2>
   <p>Ton téléphone s'en sert pour savoir quels lieux sont autour de toi. Le calcul se fait sur le téléphone.</p>
   <p>Pour afficher la carte et les lieux, l'appli télécharge la zone que tu regardes. Les services qui les fournissent peuvent donc savoir quelle zone a été demandée, mais pas où tu es exactement.</p>
-  <p>Si tu actives les notifications près des lieux, le téléphone surveille ta position même quand l'appli est fermée. Rien n'est enregistré ni envoyé, et tu peux l'arrêter dans les réglages.</p>
+  <p>Si tu actives les notifications près des lieux, le téléphone surveille ta position même quand l'appli est fermée. Il garde ta dernière position, sans nous l'envoyer. Pour trouver les lieux proches, il télécharge les zones autour de toi : elles disent où tu es à une dizaine de kilomètres près. Tu peux l'arrêter dans les réglages.</p>
+  <p>Avec un compte, chaque lieu découvert est enregistré avec l'heure : il indique donc que tu étais juste à côté. C'est pour ça que l'App Store affichera « Position exacte ». Les coordonnées de ton téléphone, elles, ne partent que si tu les joins à une contribution.</p>
 
   <h2>Ce qu'on garde si tu crées un compte</h2>
   <ul>
-    <li>Ton adresse e-mail et ton mot de passe, sous une forme que personne ne peut lire.</li>
-    <li>Ton pseudo, ton visage et ta ville, si tu en choisis une.</li>
+    <li>Ton adresse e-mail. Si tu choisis un mot de passe, il est gardé sous une forme que personne ne peut lire.</li>
+    <li>Ce que Google ou Apple nous transmet, si tu entres avec l'un d'eux : le détail est juste en dessous.</li>
+    <li>Ton pseudo, ton Miro (le personnage qui te représente) et ta ville, si tu en indiques une.</li>
     <li>Les lieux découverts, avec la date et l'heure. Mis bout à bout, ils racontent tes balades : aucun autre joueur ne les voit.</li>
     <li>Tes amis dans le jeu et tes réponses au Zyeute du jour.</li>
+    <li>Ton code ami, et l'heure de tes derniers essais d'ajout d'ami, pour empêcher de deviner des codes.</li>
+    <li>Les pseudos que tu signales et les joueurs que tu bloques. Pour chaque joueur bloqué, on garde le pseudo et le Miro qu'il avait à ce moment-là, et les tiens. Aucun autre joueur ne voit ces listes, et la personne n'est pas prévenue.</li>
+    <li>Les demandes d'ami que tu refuses, pour ne plus te montrer celles de la même personne. Elle n'est pas prévenue.</li>
   </ul>
-  <p>Tes amis voient ton pseudo, ton visage, ton XP et ton résultat du jour. Les autres ne voient ton pseudo, ton visage et ton XP que si tu acceptes d'apparaître dans les classements publics.</p>
+  <p>Tes amis voient ton pseudo, ton Miro, ton XP, ton nombre de cartes, le mois où tu as commencé et ton résultat du jour. Les autres joueurs ne voient rien de ton compte, sauf dans deux cas :</p>
+  <ul>
+    <li><strong>Une demande d'ami.</strong> Toute personne qui a ton code ou ton lien peut t'en envoyer une. Si tu apparais dans les classements publics, tous les joueurs qui t'y voient le peuvent aussi. Dès l'envoi, chacun voit le pseudo et le Miro de l'autre, avant même la réponse.</li>
+    <li><strong>Les classements publics,</strong> si tu acceptes d'y apparaître. On y voit ton pseudo, ton Miro, ton XP, ton nombre de cartes, ton rang et le mois où tu as commencé. Jamais les lieux où tu es passé. Seuls tes amis suivent ton XP et tes cartes en direct : les autres voient les chiffres du début de la journée, pour ne pas deviner où tu es. Dans celui de ta ville, on comprend aussi que tu as choisi cette ville.</li>
+  </ul>
+
+  <h2>Si tu entres avec Google ou Apple</h2>
+  <p>C'est facultatif : une adresse e-mail et un mot de passe suffisent. Zyeute ne voit jamais ton mot de passe Google ou Apple.</p>
+  <ul>
+    <li><strong>Google</strong> nous transmet ton adresse e-mail, ton nom, l'adresse web de ta photo et le numéro de ton compte chez lui.</li>
+    <li><strong>Apple</strong> nous transmet ton adresse e-mail et le numéro de ton compte chez lui. Si tu choisis de masquer ton adresse, on reçoit une adresse de remplacement. On ne demande pas ton nom.</li>
+  </ul>
+  <p>Si un compte par mot de passe existe déjà avec cette adresse, c'est lui qui s'ouvre. Son mot de passe est alors effacé et les autres téléphones sont déconnectés, au cas où quelqu'un d'autre l'aurait créé.</p>
+  <p>Supabase garde ces informations avec ton compte. Elles servent seulement à te reconnaître : Zyeute n'affiche ni ton nom ni ta photo, et aucun autre joueur ne les voit.</p>
 
   <h2>Tes contributions</h2>
   <p>Quand tu proposes une photo, une anecdote ou un lieu, on garde ce que tu envoies et un code qui relie tes envois entre eux. Le lieu de prise de vue caché dans les photos est retiré avant l'envoi. Tout est relu avant d'être publié.</p>
+  <p>Une fois publiés, tes photos, tes anecdotes et tes lieux sont visibles par tout le monde, avec le pseudo que tu as indiqué, si tu en as mis un.</p>
+  <p>Les photos sont publiées sous licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a> : chacun peut les réutiliser, à condition de citer leur auteur et de garder la même licence. Si tu nous demandes d'en retirer une, on l'enlève de Zyeute, mais pas des copies déjà faites ailleurs.</p>
 
   <h2>Pourquoi on a le droit de le faire</h2>
   <ul>
@@ -66,6 +86,7 @@
     <li><a href="https://supabase.com/privacy">Supabase</a> héberge les comptes, les contributions et les fiches des lieux, sur des serveurs à Paris. C'est une entreprise de Singapour.</li>
     <li><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/fr">Wikimedia</a> fournit les photos et les extraits de Wikipédia.</li>
     <li><a href="https://openfreemap.org/">OpenFreeMap</a> fournit le fond de carte.</li>
+    <li><a href="https://policies.google.com/privacy?hl=fr">Google</a> et <a href="https://www.apple.com/fr/legal/privacy/">Apple</a>, seulement si tu entres avec l'un d'eux. Il sait alors que tu utilises Zyeute.</li>
   </ul>
   <p>Comme pour tout site web, ces services reçoivent l'adresse IP de ton téléphone quand l'appli leur demande quelque chose.</p>
 
@@ -73,7 +94,8 @@
   <p>Les données du compte sont gardées tant que le compte existe. Les contributions le sont jusqu'à ce que tu demandes de les retirer.</p>
 
   <h2 id="supprimer">Supprimer ton compte</h2>
-  <p>Dans l'appli : <strong>Réglages, Mon profil, Supprimer mon compte</strong>. L'adresse e-mail, le pseudo, les lieux découverts, les amis et les résultats sont effacés tout de suite.</p>
+  <p>Dans l'appli : <strong>Réglages, Mon profil, Supprimer mon compte</strong>. L'adresse e-mail, le pseudo, les lieux découverts, les amis, les joueurs bloqués, les demandes refusées, tes signalements et les résultats sont effacés tout de suite, comme ce que Google ou Apple nous a transmis.</p>
+  <p>Avec Apple, l'appli te demande une dernière confirmation pour couper aussi le lien de son côté. Avec Google, Zyeute peut rester dans la liste de tes connexions : tu l'enlèves depuis ton compte Google.</p>
   <p>Tes contributions ne sont pas reliées à ton compte. Pour les retirer, écris-nous avec le code affiché dans <strong>Mes contributions</strong>. Si tu n'as plus l'appli, écris-nous aussi.</p>
 
   <h2>Tes droits</h2>
@@ -82,7 +104,7 @@
   <h2>Si tu as moins de 15 ans</h2>
   <p>Demande à un parent avant de créer un compte ou d'envoyer une contribution. Un parent peut nous écrire pour faire effacer un compte.</p>
 
-  <p class="date">Mis à jour en décembre 2026. Si quelque chose d'important change, on le dira dans l'appli.</p>
+  <p class="date">Mis à jour le 30 décembre 2026. Si quelque chose d'important change, on le dira dans l'appli.</p>
 </main>
 </body>
 </html>

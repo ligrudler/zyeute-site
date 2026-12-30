@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On t'invite sur Zyeute</title>
+<meta name="description" content="Découvrez le patrimoine ensemble, en marchant. Gratuit, sans pub.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FF7A4F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Zyeute">
+<meta property="og:title" content="On t'invite sur Zyeute">
+<meta property="og:description" content="Découvrez le patrimoine ensemble, en marchant. Gratuit, sans pub.">
+<meta property="og:url" content="https://ligrudler.github.io/zyeute-site/ami/">
+<meta property="og:image" content="https://ligrudler.github.io/zyeute-site/app/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../app/favicon.png">
+<link rel="apple-touch-icon" href="../app/icone.png">
+<style>
+  @font-face { font-family: Titre; src: url(../app/titre.ttf); font-display: swap; }
+  @font-face { font-family: Texte; src: url(../app/texte.ttf); font-display: swap; }
+  :root { --encre: #24124D; --papier: #FFF8EA; --orange: #FF7A4F; --or: #FFC93C; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--orange); color: var(--encre); font: 18px/1.5 Texte, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 480px; margin: 0 auto; padding: 28px 22px 40px; }
+  .marque { font: 26px/1 Titre, system-ui, sans-serif; letter-spacing: -.02em; }
+  .tete { display: block; width: 210px; margin: 14px auto 0; }
+  h1 { font: 400 clamp(38px, 11vw, 52px)/1.02 Titre, system-ui, sans-serif; letter-spacing: -.03em; margin: 14px 0 22px; text-align: center; text-wrap: balance; }
+  h2 { font: 400 24px/1.15 Titre, system-ui, sans-serif; letter-spacing: -.01em; margin-bottom: 8px; }
+  .carte { background: var(--papier); border: 3px solid var(--encre); border-radius: 24px; padding: 20px; box-shadow: 0 6px 0 var(--encre); }
+  .carte + .carte { margin-top: 20px; }
+  .bouton { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 60px; padding: 8px 18px; background: var(--or); color: var(--encre); font: 21px/1.1 Titre, system-ui, sans-serif; text-align: center; text-decoration: none; border: 3px solid var(--encre); border-radius: 20px; box-shadow: 0 5px 0 var(--encre); }
+  .bouton:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--encre); }
+  .secours { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 18px; }
+  .secours strong { font: 400 22px/1.2 Titre, system-ui, sans-serif; letter-spacing: .02em; white-space: nowrap; user-select: all; -webkit-user-select: all; }
+  .lien { min-height: 44px; padding: 0; background: none; border: 0; color: inherit; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  a.lien { display: inline-flex; align-items: center; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--encre); outline-offset: 4px; border-radius: 8px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <p class="marque">Zyeute</p>
+  <img class="tete" src="../app/mascotte.png" alt="" width="210" height="210">
+  <h1>On t'invite sur Zyeute</h1>
+  <section class="carte" id="ouvrir" hidden>
+    <p id="ordinateur" hidden style="margin-bottom:14px">Ouvre ce lien sur ton téléphone, là où l'appli est installée.</p>
+    <a class="bouton" id="bouton">Ouvrir Zyeute</a>
+    <div class="secours">
+      <span>Son code : <strong id="code"></strong></span>
+      <button class="lien" id="copier" type="button">Copier</button>
+    </div>
+  </section>
+  <section class="carte">
+    <h2>Pas encore l'appli&nbsp;?</h2>
+    <p>Installe-la, puis reviens sur ce lien pour vous retrouver.</p>
+    <a class="lien" href="../app/">Installer Zyeute</a>
+  </section>
+</main>
+<script>
+  // Le code est après le # : le navigateur ne l'envoie pas au site. Il n'est jamais écrit comme du HTML.
+  function lire() {
+    const code = location.hash.slice(1).toUpperCase().replace(/-/g, '');
+    if (!/^[2-9A-HJKMNP-Z]{8}$/.test(code)) { location.replace('../app/'); return; }
+    const $ = (id) => document.getElementById(id);
+    const montre = code.slice(0, 4) + '-' + code.slice(4);
+    const ua = navigator.userAgent;
+    const android = /android/i.test(ua);
+    // Android sait revenir vers l'installation quand l'appli manque ; ailleurs, le lien simple.
+    const secours = encodeURIComponent(new URL('../app/', location.href).href);
+    $('bouton').href = android
+      ? 'intent://friends?code=' + code + '#Intent;scheme=zyeute;S.browser_fallback_url=' + secours + ';end'
+      : 'zyeute://friends?code=' + code;
+    $('code').textContent = montre;
+    $('ordinateur').hidden = android || /iphone|ipad|ipod/i.test(ua);
+    $('copier').onclick = async () => {
+      try { await navigator.clipboard.writeText(montre); $('copier').textContent = 'Copié !'; }
+      catch { getSelection().selectAllChildren($('code')); }
+    };
+    $('ouvrir').hidden = false;
+  }
+  addEventListener('hashchange', lire);
+  lire();
+</script>
+</body>
+</html>
