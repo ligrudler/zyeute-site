@@ -68,7 +68,7 @@
             <li>Touche « Installer ».</li>
           </ol>
         </section>
-        <!-- Quand Apple aura validé : mettre le lien TestFlight dans LIEN_IPHONE, tout en bas. -->
+        <!-- Le lien TestFlight est dans LIEN_IPHONE, tout en bas. Vide : la page repasse en « sur invitation ». -->
         <section class="carte" id="iphone">
           <h2 id="iphone-titre">Sur iPhone, en avant-première</h2>
           <p id="iphone-texte" style="margin-top:8px">Zyeute s'installe avec TestFlight, l'appli gratuite d'Apple pour les essais. Pour l'instant, c'est sur invitation.</p>
@@ -90,7 +90,7 @@
   <footer>Gratuit et sans pub : Zyeute est un projet personnel. <a href="../">Tes données et nous écrire</a></footer>
 </main>
 <script>
-  const LIEN_IPHONE = '';
+  const LIEN_IPHONE = 'https://testflight.apple.com/join/jnmaFe8z';
   const ua = navigator.userAgent;
   if (/android/i.test(ua)) document.documentElement.classList.add('android');
   else if (/iphone|ipad|ipod/i.test(ua)) document.documentElement.classList.add('ios');
